@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vakarienė · 10-18</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #FFFFFF; --fg: #1A1A1A; --muted: #6B6B6B; --line: #E4E4E4;
+    --card: #FAFAFA; --done: #F1F1F1; --now: #E8A33D;
+    --ok: #2E8B57; --warn: #C0392B;
+    --virgil: #2F6DB5; --pakis: #C0631A; --renata: #8150B0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --fg: #F2F2F2; --muted: #9A9A9A; --line: #2C2C2C;
+      --card: #1C1C1C; --done: #181818; --now: #E8A33D;
+      --virgil: #6FA3E0; --pakis: #E59050; --renata: #B48BDB;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .top {
+    position: sticky; top: 0; z-index: 10; background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: max(10px, env(safe-area-inset-top)) 16px 0;
+  }
+  .head, main, .note { max-width: 720px; margin: 0 auto; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  .sync { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); text-align: right; }
+  .sync::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .sync[data-s="ok"]::before { background: var(--ok); }
+  .sync[data-s="off"]::before, .sync[data-s="setup"]::before { background: var(--warn); }
+
+  .tabs { max-width: 720px; margin: 8px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tab {
+    appearance: none; background: none; border: 0; border-bottom: 3px solid transparent;
+    font: inherit; color: var(--muted); cursor: pointer;
+    padding: 8px 2px 9px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  }
+  .tab .n { font-weight: 650; font-size: 15px; }
+  .tab .c { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+  .tab:focus-visible, .task:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+  main { padding: 0 16px 24px; }
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 4px; font-size: 13px; color: var(--muted); }
+  .tools label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .tools input { width: 18px; height: 18px; accent-color: var(--fg); }
+
+  .row { padding: 14px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 112px; }
+  .row.now { border-left: 4px solid var(--now); padding-left: 10px; }
+  .time { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+  .clock { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .phase, .pill { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 4px; }
+  .phase { background: var(--fg); color: var(--bg); }
+  .pill { background: var(--now); color: #1A1A1A; }
+
+  .task {
+    appearance: none; width: 100%; margin: 8px 0 0; text-align: left; cursor: pointer;
+    font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px; min-height: 52px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .time + .task { margin-top: 0; }
+  .box {
+    flex: none; width: 26px; height: 26px; margin-top: 1px;
+    border: 2px solid var(--fg); border-radius: 6px; display: grid; place-items: center;
+  }
+  .task[aria-pressed="true"] { background: var(--done); }
+  .task[aria-pressed="true"] .box { background: var(--fg); }
+  .task[aria-pressed="true"] .box::after {
+    content: ""; width: 7px; height: 13px; transform: translateY(-2px) rotate(45deg);
+    border: solid var(--bg); border-width: 0 3px 3px 0;
+  }
+  .task[aria-pressed="true"] .text { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .body { min-width: 0; }
+  .who { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+  .who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+  .text { font-size: 16.5px; overflow-wrap: anywhere; }
+  .all .text { font-size: 15px; }
+
+  .empty { padding: 48px 0; text-align: center; color: var(--muted); }
+  .note { padding: 8px 16px max(28px, env(safe-area-inset-bottom)); font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="head">
+    <h1>Vakarienė · 10-18</h1>
+    <span class="sync" id="sync" data-s="wait" role="status" aria-live="polite">Jungiamasi…</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Kieno užduotys">
+    <button class="tab" role="tab" data-view="all"><span class="n">Visi</span><span class="c"></span></button>
+    <button class="tab" role="tab" data-view="virgil"><span class="n">Virgil</span><span class="c"></span></button>
+    <button class="tab" role="tab" data-view="pakis"><span class="n">Pakis</span><span class="c"></span></button>
+    <button class="tab" role="tab" data-view="renata"><span class="n">Renata</span><span class="c"></span></button>
+  </nav>
+</header>
+
+<main>
+  <div class="tools">
+    <label><input type="checkbox" id="hide"> Slėpti atliktus</label>
+    <span id="clock"></span>
+  </div>
+  <div id="list"></div>
+</main>
+
+<p class="note">Žymėti gali bet kas su šia nuoroda. Pažymėjimai visiems matomi per kelias sekundes. Jei dingsta ryšys, žymės išsisaugo telefone ir išsiunčiamos vėliau.</p>
+
+<script>
+(function () {
+  var SB_URL = 'https://vpdsilvmfiewqrpxtcsr.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZHNpbHZtZmlld3FycHh0Y3NyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0NzE0MjAsImV4cCI6MjEwMzA0NzQyMH0.Hge9Gbzu2rwA2spR4V7RZXZiIAy8heTkSB_ASFWHe_M';
+  var TABLE = 'event_1018_checks';
+  var EVENT_DAY = '2026-10-18';
+  var POLL_MS = 4000;
+
+  var PEOPLE = [
+    { key: 'virgil', name: 'Virgil' },
+    { key: 'pakis', name: 'Pakis' },
+    { key: 'renata', name: 'Renata' }
+  ];
+
+  // The run sheet. Row order is the schedule; ids (r01…r20) are derived from
+  // position, so append rather than reorder once people have started ticking.
+  var ROWS = [
+    { t: '15:20',
+      virgil: 'Atvykimas. Šaltkrepšiai pirmi, iš karto po stalu toliau nuo plytelių',
+      pakis: 'Nešti dėžes, bambaliai ir gazuotas prie palangės',
+      renata: 'Nešti dėžes' },
+    { t: '15:40',
+      virgil: 'Karšta stotis: 2 plytelės ant padėklų, puodas 5 L (dar nekaitinti), puodas 2 L kakavai, indas 1 partijai, termosai 1 ir 2 šiltai, neatidaryti. Plating stotis: rankšluostis, 12 tataki lėkščių, 12 kombučos taurių, deserto lėkštės, smoothie taurelės ant padėklų',
+      pakis: 'Vandens konteineris ant palangės ant padėklo: vanduo iš bambalio, priedai V, 4 ledukai iš ziplock ŠALTA B. Gazuotas šalia, 12 stiklinių. Nešvarių indų kampas: padėklas, rankšluostis, atliekų kibiras. Welcome stotis ant palangės: 12 taurių, smeigtukai, jigger, gazuotas (spritz bazė W ir gervuogės GV iš ŠALTA B tik 16:30)',
+      renata: 'Welcome stotį ir gėrimus daro Pakis (perkelta 10-18). Renata: nešti dėžes, stalo dekoras' },
+    { t: '16:10',
+      virgil: 'Virdulį pripildyti. Puodo dar nekaitinti: puodas 5 L vandens iš bambalio, maksimumas, dangtis, kaitinti nuo 17:00 (Virgilio sprendimas). Puodą pripilti ir uždengti jau dabar, kad 17:00 tik įjungti',
+      pakis: 'Gilios lėkštės ravioliams prie stoties, puodeliai su lėkštutėmis ant padėklo, ąsotis sultiniui prie stoties',
+      renata: 'Projektorius, pristatymas, tasting kortelės ir tušinukai: deda Virgil ir Pakis 18:10 kartu su smoothie, dabar tik pasidėti pasiekiamai' },
+    { t: '16:45',
+      virgil: 'Vanduo dar nekaitinamas. Pistacijos PS ir gėlės Ž į dubenėlius prie stoties: tai raviolių viršus, dedamas 17:30 išdėjus į lėkštes. Druska ir citrinos rūgštis prie puodo',
+      pakis: 'Patikrinti stalą, servetėles',
+      renata: '' },
+    { t: '16:35 iki 16:55',
+      virgil: '16:35 ledukus (18) iš ŠALTA A paduoti Pakiui: po 1 didelį leduką į kiekvieną welcome taurę (12 + 6 atsarga), ŠALTA A iš karto uždaryti. 16:50 padėti pilti gazuotą',
+      pakis: '16:30 gervuogės ant 12 smeigtukų. 16:38 ledukai į 12 taurių (2 min. pastovėti, kad nesproginėtų). 16:42 po 120 ml bazės. 16:50 po 100 ml gazuoto, pamaišyti kartą, smeigtukas. 16:55 taurės paruoštos ant palangės, prie durų',
+      renata: 'Prie durų, paltai' },
+    { t: '17:00 iki 17:25 WELCOME',
+      virgil: '17:00 dujinė plytelė maksimumu, puodas 5 L su dangčiu: užverda per 10 iki 12 min. 17:15 pasūdyti + 1 arb. š. citrinos rūgšties, ugnį sumažinti iki silpno virimo su dangčiu. Ravioliai lieka ŠALTA A',
+      pakis: 'Nieko nenešioti, svečios ima pačios. Tuščias taures rinkti į kampą',
+      renata: 'Svečios ima paruoštas taures nuo palangės. Atsarga: 3 taurės pilamos vėliau vėluojančioms' },
+    { t: '~17:25 ŽENKLAS 1',
+      virgil: 'Renata pasako „paleidau dizainerės identitetą“ → ugnį į maksimumą, R1 iš ŠALTA A, partija 1: 20 vnt. iš šaldiklio tiesiai į verdantį vandenį, 30 s nemaišyti, 4 min.',
+      pakis: 'Welcome taures į kampą. Prie stoties padėti platinti',
+      renata: 'Svečias prie stalo' },
+    { t: '~17:30',
+      virgil: 'Partiją 1 išgriebti į indą su dangčiu + šaukštas sultinio. Partija 2 (R2, 20 + 4) į tą patį vandenį. Partiją 1 į 5 lėkštes po 4 raviolius, pistacijos, gėlė',
+      pakis: '5 lėkštes prie stalo, be sultinio.',
+      renata: 'Įžanga apie 1 kursą' },
+    { t: '~17:35',
+      virgil: 'Partija 2 į lėkštes, pistacijos, gėlė. Sultinį į ąsotį (perplautą karštu sultiniu), termosą uždaryti',
+      pakis: 'Likusias 5 lėkštes prie stalo',
+      renata: '' },
+    { t: '~17:40 RAVIOLIAI',
+      virgil: 'Plytelę 1 išjungti, puodą nukelti su dangčiu. Ąsotį Pakiui, po 6 porcijų papildyti iš termoso',
+      pakis: 'Sultinį pilti prie stalo kiekvienai 80 iki 100 ml, po 6 porcijų grįžti papildyti',
+      renata: 'Pristato 1 kursą' },
+    { t: '~17:50',
+      virgil: '12 kombučos taurių pripilti po 100 ml iš ŠALTA B, ant padėklo stotyje. Tada tataki lėkštės: tik traškučius dėlioti dar NE, laukti',
+      pakis: 'Po ženklo: raviolių lėkštes į kampą, kombučos taures prie stalo',
+      renata: 'Stebi, kada baigia valgyti. ŽENKLAS 2: pasako, kad galima rinkti' },
+    { t: '~18:00 iki 18:10 TOSTAS',
+      virgil: 'Tataki surinkimas 12 lėkščių per tostą: 2 traškučiai, tataki T iš ŠALTA A po 2 rulonėlius, pastos P taškai, mikrožalumynai, palaida balanda TR aplink. Nėščiosios ir Karolinos (petražolė) lėkštės pažymėtos',
+      pakis: 'Prie surinkimo: pasta, mikrožalumynai, balanda. Po tosto iš karto 12 lėkščių prie stalo, servetėlės',
+      renata: 'Tostas, fermentuotų produktų kalba' },
+    { t: '~18:10 TATAKI',
+      virgil: 'Deserto lėkštėms juodųjų serbentų uogienės potėpiai šaukšto nugarėle (slyvų sirupo per mažai; uogienę prieš tai praskiesti 1 iki 2 arb. š. karšto vandens ar slyvų sulčių, kad teptųsi, ne trūkinėtų). Smoothie: stiklainius S1 S2 supurtyti, pilstyti į 24 taureles ant plating stoties, Pakis neša ant smoothie stalo, kortelės ir tušinukai kartu',
+      pakis: 'Vandens konteinerį papildyti iš bambalio + 3 ledukai. Smoothie taureles nuo stoties ant smoothie stalo, kortelės ir tušinukai šalia',
+      renata: 'Fazės įžanga, prie stalo' },
+    { t: '~18:30',
+      virgil: 'Slyvas SL iš ŠALTA B ant stalo (kambario temp.)',
+      pakis: 'Kai svečios atsistoja: tataki lėkštes, kombučos taures, servetėles į kampą',
+      renata: 'Kviečia prie smoothie stalo' },
+    { t: '~18:35 iki 18:55 SPĖLIOJIMAS',
+      virgil: 'Deserto lėkštės: uogienės potėpis jau nuo 18:10. 18:45 slyvų gabalėliai po quenelle: 4 iki 5 gabalėlius krūvele ant potėpio krašto. 18:50 mousse M iš ŠALTA A, šaukštai į karštą vandenį iš virdulio, 12 quenelle ant slyvų',
+      pakis: 'Traškučio šukes AG ir aguonas deda po quenelle. Tuščias taureles rinkti',
+      renata: 'Žaidimas, tada „why fresh fruit“ trumpai' },
+    { t: '~19:00 ŽENKLAS 3',
+      virgil: 'Čiobrelis, citrinos žievelė ant lėkščių. Kakavos termometras: termosas nuo 13:30 iki 19:30 praranda apie 10°C, bus apie 65°C. Antro puodo nėra, tad: 19:15 virdulį užvirinti ir 12 puodelių pripilti karšto vandens (šilti puodeliai prideda apie 5°C). Jei termometras rodo žemiau 65°C: raviolių puodą išpilti į kibirą, iššluostyti popieriumi, kakavą jame iki 80°C ant dujinės 3 min.',
+      pakis: 'Kai atsisėda: deserto lėkštes prie stalo',
+      renata: 'Svečios grįžta prie stalo, fazės įžanga' },
+    { t: '~19:05 iki 19:25 DESERTAS',
+      virgil: '19:15 virdulys, karštas vanduo į 12 puodelių. 19:22 vandenį išpilti, puodelius nusausinti. 6 ankštis sugrūsti. Termosą 2 atidaryti tik 19:25',
+      pakis: '19:10 vandens konteineris: trečias papildymas + 3 ledukai. Deserto lėkštes rinkti, kai baigia. Dovanėlės padėti ant mažesnio stalo',
+      renata: 'Prie stalo' },
+    { t: '~19:25 ŽENKLAS 3b',
+      virgil: 'Svečios prie sofų → kakavą į 12 puodelių, žiupsnis sugrūsto kardamono ant paviršiaus. Plytelę 2 išjungti',
+      pakis: 'Kai atsisėda: kakava prie sofų ant padėklo, dovanėlės padedamos',
+      renata: 'Pristatymo paruošimas' },
+    { t: '~19:35 iki 19:55 REVEAL',
+      virgil: 'Tyla stotyje. Plyteles išjungti, raviolių vandenį į kibirą tik po 19:55',
+      pakis: 'Tyla, nieko nenešti',
+      renata: 'Kardamonas, name reveal, app, QR' },
+    { t: '19:55 FINISH',
+      virgil: 'Puodus į dėžę, termosai, plytelės',
+      pakis: 'Nešvarius indus į kampą valytojai, šiukšlės, dėžės į automobilius',
+      renata: '' }
+  ];
+
+  // ---- time slots -------------------------------------------------------
+
+  function toMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+
+  ROWS.forEach(function (row, i) {
+    var m = row.t.match(/^(~?)(\d{1,2}:\d{2})(?:\s+iki\s+(\d{1,2}:\d{2}))?\s*(.*)$/);
+    row.id = 'r' + String(i + 1).padStart(2, '0');
+    row.clock = m[1] + m[2] + (m[3] ? '–' + m[3] : '');
+    row.phase = m[4];
+    row.start = toMin(m[2]);
+    row.end = m[3] ? toMin(m[3]) : null;
+  });
+  // A slot without an explicit end runs until the next later start.
+  var starts = ROWS.map(function (r) { return r.start; }).sort(function (a, b) { return a - b; });
+  ROWS.forEach(function (row) {
+    if (row.end !== null) return;
+    var next = starts.filter(function (s) { return s > row.start; })[0];
+    row.end = next !== undefined ? next : row.start + 20;
+  });
+
+  function isNow(row) {
+    var d = new Date();
+    var day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (day !== EVENT_DAY) return false;
+    var mins = d.getHours() * 60 + d.getMinutes();
+    return row.start <= mins && mins < row.end;
+  }
+
+  // ---- local persistence (per device) -----------------------------------
+
+  function load(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+  }
+
+  var state = load('e1018.state', {});     // id -> done, last known
+  var pending = load('e1018.pending', {}); // id -> done, not yet confirmed by the server
+  var inflight = {};                       // id -> done, request on the wire
+  var recent = {};                         // id -> time of last confirmed write
+  var hide = load('e1018.hide', false);
+
+  var params = new URLSearchParams(location.search);
+  var view = params.get('p') || load('e1018.view', 'all');
+  if (!/^(all|virgil|pakis|renata)$/.test(view)) view = 'all';
+
+  // ---- sync with Supabase -----------------------------------------------
+
+  var syncEl = document.getElementById('sync');
+  function setSync(s, text) { syncEl.dataset.s = s; syncEl.textContent = text; }
+
+  function headers(extra) {
+    var h = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+    for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+
+  function reportOffline() {
+    var n = Object.keys(pending).length;
+    setSync('off', n ? 'Nėra ryšio · ' + n + ' laukia' : 'Nėra ryšio');
+  }
+
+  function fetchAll() {
+    return fetch(SB_URL + '/rest/v1/' + TABLE + '?select=id,done', { headers: headers(), cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404) { setSync('setup', 'Lentelė dar nesukurta'); return null; }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        if (!rows) return;
+        var now = Date.now();
+        rows.forEach(function (r) {
+          // Never let a server value overwrite a local change still on its way,
+          // or one that was confirmed a moment ago (an older read can land late).
+          if (r.id in pending || (recent[r.id] && now - recent[r.id] < 6000)) return;
+          state[r.id] = r.done;
+        });
+        store('e1018.state', state);
+        if (Object.keys(pending).length) reportOffline(); else setSync('ok', 'Sinchronizuota');
+        render();
+      })
+      .catch(reportOffline);
+  }
+
+  function send(id) {
+    var value = pending[id];
+    inflight[id] = value;
+    return fetch(SB_URL + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+      body: JSON.stringify({ done: value, updated_at: new Date().toISOString() })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        if (!rows.length) throw new Error('no such row');
+        recent[id] = Date.now();
+        if (pending[id] === value) delete pending[id];
+        store('e1018.pending', pending);
+      })
+      .finally(function () { delete inflight[id]; });
+  }
+
+  function flush() {
+    var ids = Object.keys(pending).filter(function (id) { return !(id in inflight); });
+    if (!ids.length) return Promise.resolve();
+    return Promise.all(ids.map(function (id) { return send(id).catch(function () { throw id; }); }))
+      .then(function () { if (!Object.keys(pending).length) setSync('ok', 'Sinchronizuota'); else flush(); })
+      .catch(reportOffline);
+  }
+
+  function tick() {
+    if (document.hidden) return;
+    flush();
+    fetchAll();
+  }
+
+  // ---- rendering ----------------------------------------------------------
+
+  var listEl = document.getElementById('list');
+  var lastHtml = '';
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  function counts(key) {
+    var total = 0, done = 0;
+    ROWS.forEach(function (row) {
+      PEOPLE.forEach(function (p) {
+        if (key !== 'all' && p.key !== key) return;
+        if (!row[p.key]) return;
+        total++;
+        if (state[row.id + '-' + p.key]) done++;
+      });
+    });
+    return done + '/' + total;
+  }
+
+  function render() {
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.setAttribute('aria-selected', String(tab.dataset.view === view));
+      tab.querySelector('.c').textContent = counts(tab.dataset.view);
+    });
+
+    var people = view === 'all' ? PEOPLE : PEOPLE.filter(function (p) { return p.key === view; });
+    var html = '';
+
+    ROWS.forEach(function (row) {
+      var tasks = people
+        .filter(function (p) { return row[p.key]; })
+        .map(function (p) { var id = row.id + '-' + p.key; return { p: p, id: id, done: !!state[id] }; })
+        .filter(function (t) { return !(hide && t.done); });
+      if (!tasks.length) return;
+
+      var now = isNow(row);
+      html += '<section class="row' + (now ? ' now' : '') + '" id="' + row.id + '">' +
+        '<div class="time"><span class="clock">' + esc(row.clock) + '</span>' +
+        (row.phase ? '<span class="phase">' + esc(row.phase) + '</span>' : '') +
+        (now ? '<span class="pill">DABAR</span>' : '') + '</div>';
+
+      tasks.forEach(function (t) {
+        html += '<button type="button" class="task" data-id="' + t.id + '" aria-pressed="' + t.done + '">' +
+          '<span class="box" aria-hidden="true"></span><span class="body">' +
+          (view === 'all' ? '<span class="who" style="--dot: var(--' + t.p.key + ')">' + t.p.name + '</span>' : '') +
+          '<span class="text">' + esc(row[t.p.key]) + '</span></span></button>';
+      });
+      html += '</section>';
+    });
+
+    if (!html) html = '<p class="empty">' + (hide ? 'Viskas atlikta.' : 'Užduočių nėra.') + '</p>';
+
+    listEl.className = view === 'all' ? 'all' : '';
+    if (html !== lastHtml) { listEl.innerHTML = html; lastHtml = html; }
+  }
+
+  function scrollToNow() {
+    var el = listEl.querySelector('.row.now');
+    if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+  }
+
+  // ---- interaction --------------------------------------------------------
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.task');
+    if (!btn) return;
+    var id = btn.dataset.id;
+    var next = !state[id];
+    state[id] = next;
+    pending[id] = next;
+    store('e1018.state', state);
+    store('e1018.pending', pending);
+    render();
+    flush();
+  });
+
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var tab = e.target.closest('.tab');
+    if (!tab) return;
+    view = tab.dataset.view;
+    store('e1018.view', view);
+    var url = new URL(location.href);
+    if (view === 'all') url.searchParams.delete('p'); else url.searchParams.set('p', view);
+    history.replaceState(null, '', url);
+    render();
+    scrollToNow();
+  });
+
+  var hideEl = document.getElementById('hide');
+  hideEl.checked = hide;
+  hideEl.addEventListener('change', function () { hide = hideEl.checked; store('e1018.hide', hide); render(); });
+
+  var clockEl = document.getElementById('clock');
+  function updateClock() {
+    var d = new Date();
+    clockEl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    render();
+  }
+
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('online', tick);
+
+  updateClock();
+  setInterval(updateClock, 30000);
+  scrollToNow();
+  tick();
+  setInterval(tick, POLL_MS);
+})();
+</script>
+</body>
+</html>
