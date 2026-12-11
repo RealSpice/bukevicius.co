@@ -108,19 +108,17 @@
 
 <style>
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
-  .serif { font-family: 'Playfair Display', serif; }
   body { font-family: Lora, Georgia, serif; }
   .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #24564F; margin: 0; }
   .dash { color: #9A9A9A; letter-spacing: 0.3em; font-size: 14px; margin: 0; }
-  .h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; line-height: 1.2; margin: 0; }
+  .h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 30px; line-height: 1.2; margin: 0; }
   .p { font-size: 17px; line-height: 1.65; margin: 0; }
+  .small { margin: 0; font-size: 15px; line-height: 1.6; color: #444444; }
   .muted { color: #595959; }
   .stack { display: flex; flex-direction: column; }
-  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: #1A1A1A; color: #FFFFFF; text-decoration: none; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; letter-spacing: 0.02em; box-sizing: border-box; }
-  .btn-outline { background: #FFFFFF; color: #1A1A1A; border: 1px solid #1A1A1A; }
-  .btn-outline:hover { background: #F2F2F2; color: #1A1A1A; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: #1A1A1A; color: #FFFFFF; text-decoration: none; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; letter-spacing: 0.02em; box-sizing: border-box; white-space: nowrap; }
   .btn[aria-disabled] { cursor: default; }
-  .tick { flex: none; margin-top: 6px; }
+  .num { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 44px; line-height: 1; color: #24564F; margin: 0; }
 
   header.top { border-bottom: 1px solid #1A1A1A; }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
@@ -129,47 +127,36 @@
   nav.links { display: none; align-items: center; gap: 28px; font-size: 16px; }
   nav.links a { text-decoration: none; }
 
-  .hero { display: flex; flex-direction: column; gap: 40px; padding-top: 40px; padding-bottom: 48px; }
+  .hero { display: flex; flex-direction: column; gap: 22px; padding-top: 36px; padding-bottom: 44px; }
+  .hero img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
   .hero h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 38px; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-  .hero .lead { font-size: 18px; line-height: 1.6; margin: 0; max-width: 620px; }
-  .hero .ctas { display: flex; flex-direction: column; gap: 14px; }
-  .hero .ctas .alt { font-size: 16px; text-align: center; padding: 10px 0; color: #1A1A1A; }
-  .quote-card { background: #1A1A1A; color: #FFFFFF; padding: 32px 24px; display: flex; flex-direction: column; gap: 14px; margin: 0 -24px; }
-  .quote-card .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; line-height: 1.35; margin: 0; }
-  .quote-card .s { font-size: 15px; line-height: 1.65; margin: 0; color: #D6D6D6; }
+  .hero .sub { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.3; color: #24564F; max-width: 600px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
+  .jump a { padding: 10px 0; }
+  .hero-cta { display: none !important; }
 
-  .section { padding-top: 44px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 20px; }
-  .pains { border-top: 1px solid #1A1A1A; display: grid; grid-template-columns: 1fr; column-gap: 40px; }
-  .pain { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #E2E2E2; }
-  .pain .n { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: #24564F; min-width: 24px; }
+  .dark { background: #1A1A1A; color: #FFFFFF; }
+  .dark .wrap { padding-top: 44px; padding-bottom: 44px; }
+  .dark .eyebrow { color: #BFD9D4; }
+  .dark .h2 { color: #FFFFFF; }
+  .dark .p { color: #E6E6E6; }
+  .dark .close { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; line-height: 1.35; }
 
-  .band { background: #FAFAF8; border-top: 1px solid #E2E2E2; border-bottom: 1px solid #E2E2E2; margin-top: 48px; }
-  .band > .wrap { padding-top: 48px; padding-bottom: 52px; display: flex; flex-direction: column; gap: 24px; }
-  .cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .card { border: 1px solid #1A1A1A; background: #FFFFFF; display: flex; flex-direction: column; }
-  .card .old { margin: 0; padding: 12px 18px; font-size: 14px; color: #595959; text-decoration: line-through; border-bottom: 1px dashed #BDBDBD; }
-  .card .new { margin: 0; padding: 16px 18px 20px; font-size: 17px; line-height: 1.6; }
-  .card.dark { background: #1A1A1A; color: #FFFFFF; padding: 24px 20px; justify-content: space-between; gap: 18px; }
-  .card.dark p { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; line-height: 1.3; }
-  .card.dark a { color: #FFFFFF; font-size: 16px; }
+  .two { display: flex; flex-direction: column; gap: 22px; }
+  .section { padding-top: 48px; padding-bottom: 8px; }
+  .roles { border-top: 1px solid #1A1A1A; }
+  .role { padding: 16px 0; border-bottom: 1px solid #E2E2E2; gap: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { border: 1px solid #1A1A1A; padding: 8px 12px; font-size: 14px; }
 
-  .split { display: flex; flex-direction: column; gap: 28px; }
-  .worth { background: #F3F6F5; border: 1px solid #24564F; padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
-  .worth .label { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #24564F; }
-  .worth .nums { display: flex; align-items: baseline; gap: 12px; font-family: 'Playfair Display', serif; }
-  .worth .from { font-size: 32px; font-weight: 700; color: #595959; }
-  .worth .to { font-size: 44px; font-weight: 800; }
-  .worth .tag { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 21px; }
+  .steps { display: flex; flex-direction: column; gap: 24px; }
+  .step { display: flex; gap: 18px; align-items: flex-start; }
+  .step .body { display: flex; flex-direction: column; gap: 6px; }
+  .loop { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: #24564F; }
+  .feels { background: #F3F6F5; border: 1px solid #24564F; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .feels .q { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; line-height: 1.35; }
 
-  .checks { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .check { display: flex; gap: 12px; align-items: flex-start; }
-  .pricebox { border: 1px solid #1A1A1A; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
-  .price { margin: 0; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 34px; line-height: 1.1; }
-
-  .about-row { display: flex; gap: 18px; align-items: center; }
-  .about-row img { width: 88px; height: 88px; object-fit: cover; border-radius: 50%; flex: none; }
-
-  .selfcheck { border: 1px solid #1A1A1A; padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; margin-top: 48px; }
+  .checkbox { border: 1px solid #1A1A1A; padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; margin-top: 48px; }
 
   footer.bottom { margin-top: 56px; border-top: 1px solid #1A1A1A; }
   footer.bottom .wrap { padding-top: 32px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px; }
@@ -179,38 +166,35 @@
   @media (min-width: 820px) {
     .wrap { padding: 0 40px; }
     nav.links { display: flex; }
-    .hero { flex-direction: row; align-items: center; gap: 64px; padding-top: 88px; padding-bottom: 96px; }
-    .hero > .stack { flex: 1.8 1 0; }
-    .hero h1 { font-size: 60px; line-height: 1.06; }
-    .hero .lead { font-size: 21px; }
-    .hero .ctas { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-    .hero .ctas .btn { white-space: nowrap; flex: none; }
-    .hero .ctas .alt { text-align: left; }
-    .quote-card { flex: 1 1 0; margin: 0; padding: 40px 36px; }
-    .quote-card .q { font-size: 28px; }
+    .hero { flex-direction: row-reverse; align-items: center; gap: 64px; padding-top: 88px; padding-bottom: 96px; }
+    .hero img { flex: 1 1 0; max-width: 420px; }
+    .hero > .stack { flex: 1.6 1 0; }
+    .hero h1 { font-size: 64px; line-height: 1.06; }
+    .hero .sub { font-size: 32px; }
+    .jump { display: none; }
+    .hero-cta { display: flex !important; }
     .h2 { font-size: 40px; line-height: 1.15; }
     .p { font-size: 18px; }
-    .section { padding-top: 88px; }
-    .pains-wrap { display: flex; gap: 56px; }
-    .pains-wrap > .stack { flex: 1.25 1 0; }
-    .pains { flex: 2.2 1 0; grid-template-columns: 1fr 1fr; }
-    .band { margin-top: 96px; }
-    .band > .wrap { padding-top: 88px; padding-bottom: 96px; gap: 40px; }
-    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .split { flex-direction: row; align-items: center; gap: 56px; }
-    .split > * { flex: 1 1 0; }
-    .split.top { align-items: flex-start; }
-    .split .wide { flex: 1.7 1 0; }
-    .worth { padding: 36px; }
-    .worth .from { font-size: 40px; }
-    .worth .to { font-size: 60px; }
-    .worth .tag { font-size: 24px; }
-    .checks { grid-template-columns: 1fr 1fr; gap: 20px 32px; }
-    .pricebox { padding: 32px 30px; }
-    .price { font-size: 40px; }
-    .about-row img { width: 112px; height: 112px; }
-    .selfcheck { flex-direction: row; align-items: center; justify-content: space-between; padding: 44px 48px; margin-top: 96px; }
-    .selfcheck .btn { flex: none; min-width: 240px; }
+    .small { font-size: 16px; }
+    .num { font-size: 56px; }
+    .dark .wrap { padding-top: 96px; padding-bottom: 96px; }
+    .dark .close { font-size: 30px; }
+    .two { flex-direction: row; gap: 64px; }
+    .two > .l { flex: 1 1 0; }
+    .two > .r { flex: 1.2 1 0; }
+    .section { padding-top: 96px; padding-bottom: 32px; }
+    .two.bottom { align-items: flex-end; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #1A1A1A; margin-top: 12px; }
+    .step { flex-direction: column; gap: 12px; padding: 32px; border-right: 1px solid #E2E2E2; }
+    .step:first-child { padding-left: 0; }
+    .step:last-child { padding-right: 0; border-right: 0; }
+    .steps .loop { display: none; }
+    .mobile-feels { display: none; }
+    .loopbar { display: flex !important; }
+    .checkbox { flex-direction: row; align-items: center; gap: 32px 64px; padding: 48px; margin-top: 64px; }
+    .checkbox > .stack { flex: 1 1 0; }
+    .checkbox .btn { flex: none; min-height: 56px; padding: 0 32px; font-size: 18px; }
+    footer.bottom { margin-top: 96px; }
     footer.bottom .wrap { flex-direction: row; justify-content: space-between; padding-bottom: 48px; }
   }
 </style>
@@ -224,9 +208,9 @@
       <span class="byline">by Virgil Bukevičius</span>
     </div>
     <nav class="links" aria-label="Main">
-      <a href="#how">How I work</a>
-      <a href="#check">Clarity Check</a>
-      <a href="#about">About</a>
+      <a href="#why">My why</a>
+      <a href="#skills">My skills</a>
+      <a href="#approach">My approach</a>
       <a class="btn" href="#check" style="min-height: 44px; font-size: 15px; padding: 0 20px">Book a Clarity Check</a>
     </nav>
   </div>
@@ -234,109 +218,79 @@
 
 <main>
 <section class="wrap hero">
-  <div class="stack" style="gap: 24px">
-    <p class="eyebrow">For nervous system coaches</p>
-    <h1>Help more people with the same effort.</h1>
-    <p class="lead">Before you spend an additional dollar on ads, an agency or one more launch, I'll find where your funnel quietly loses the people who already wanted to buy.</p>
-    <div class="ctas">
-      <a class="btn" aria-disabled="true">Book a Funnel Clarity Check</a>
-    </div>
-  </div>
-  <div class="quote-card">
-    <p class="q">“A second look, zero judgment, and a clear next step.”</p>
-    <p class="s">You've built something that works. I'm not here to tell you it's wrong. I'm here to find the blind spots that can be improved.</p>
+  <img src="assets/virgil.jpg" alt="Virgil Bukevičius">
+  <div class="stack" style="gap: 22px">
+    <p class="eyebrow">Hi, I'm Virgil</p>
+    <h1>I make funnels convert.</h1>
+    <p class="sub">Now I do it for the people who help others heal.</p>
+    <a class="btn hero-cta" href="#check" style="align-self: flex-start; min-height: 56px; padding: 0 32px; font-size: 18px">Book a Funnel Clarity Check</a>
+    <div class="jump"><a href="#why">My why</a><a href="#skills">My skills</a><a href="#approach">My approach</a></div>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="pains-wrap">
-    <div class="stack" style="gap: 18px; margin-bottom: 20px">
-      <p class="dash" aria-hidden="true">- - - - - - - - -</p>
-      <h2 class="h2">Does this sound like your business?</h2>
+<section id="why" class="dark">
+  <div class="wrap two">
+    <div class="l stack" style="gap: 18px">
+      <p class="eyebrow">01 · My why</p>
+      <h2 class="h2">A course changed how I live. I want more people to find that kind of help.</h2>
     </div>
-    <div class="pains">
-      <div class="pain"><span class="n">01</span><p class="p">From the outside it looks like success. Inside, you never know how the next launch will go, and the not-knowing is exhausting.</p></div>
-      <div class="pain"><span class="n">02</span><p class="p">You know you should find out what's really working. But that takes time you don't have.</p></div>
-      <div class="pain"><span class="n">03</span><p class="p">You've paid an agency or a mastermind. You got good ideas, but once it ended, nothing kept testing and improving.</p></div>
-      <div class="pain"><span class="n">04</span><p class="p">It's hard to keep up. AI content is everywhere, your posts reach fewer people, and ads cost more every year.</p></div>
+    <div class="r stack" style="gap: 18px">
+      <p class="p">After a nervous system regulation course, I realised how much of my life I had spent in fear and coping. I couldn't enjoy what I already had. The work helped me more than I expected, and I wished I had found it years earlier.</p>
+      <p class="p">Then I looked at the businesses behind this kind of work. Often it's one person who is the coach, the seller and the tech support at once. The help is real, but it can reach more people with an optimized approach.</p>
+      <p class="close">So I want to help the helpers reach more people, with the same effort.</p>
     </div>
   </div>
 </section>
 
-<section id="how" class="band">
-  <div class="wrap">
-    <div class="stack" style="gap: 14px; max-width: 720px">
-      <h2 class="h2">Fix the leak before you pour in more.</h2>
+<section id="skills" class="wrap section two">
+  <div class="l stack" style="gap: 20px">
+    <p class="eyebrow">02 · My skills</p>
+    <h2 class="h2">Years of conversion work inside product teams.</h2>
+    <p class="p">I've spent my career finding out why people don't buy, and testing what changes that.</p>
+    <p class="p">And one more: I practise the inner work you teach. I know your language, and I won't ask you to sell in a way that goes against it.</p>
+  </div>
+  <div class="r stack" style="gap: 22px">
+    <div class="roles">
+      <div class="stack role"><p class="p"><b>Showmax</b> · Product Manager, CRO</p><p class="small muted">Led a team running conversion experiments across the product.</p></div>
+      <div class="stack role"><p class="p"><b>NordVPN</b> · Conversion optimizer</p><p class="small muted">Owned CRO strategy and experiments with copywriters, designers, developers and analysts.</p></div>
+      <div class="stack role"><p class="p"><b>Earlier</b> · Product owner, UX designer, co-founder</p><p class="small muted">Marketing, UX research, landing pages and running a small business myself.</p></div>
     </div>
-    <div class="cards">
-      <div class="card"><p class="old">Usual advice: more traffic, more ads</p><p class="new"><b>I diagnose first.</b> Traffic into a leaky funnel just costs more each year.</p></div>
-      <div class="card"><p class="old">Usual advice: build a brand-new funnel</p><p class="new"><b>I start with the one you have.</b> Building new pages is the usual fix. Knowing what to change is what moves the numbers.</p></div>
-      <div class="card"><p class="old">Usual advice: decide using numbers alone</p><p class="new"><b>I build the full picture.</b> Your numbers, plus feedback from your clients and from people who almost bought.</p></div>
-      <div class="card"><p class="old">Usual advice: use scarcity</p><p class="new"><b>I use ethical scarcity.</b> Real, and in the right dose, so it never costs you your reputation.</p></div>
-      <div class="card"><p class="old">Usual advice: try everything and hope something sticks</p><p class="new"><b>I test before we grow.</b> I help you run tests that show what works, so growth becomes steady and predictable.</p></div>
-      <div class="card dark"><p>Steady, not explosive.</p><a href="#check">See where we start →</a></div>
-    </div>
+    <p class="eyebrow">What I bring</p>
+    <div class="tags"><span>A/B testing</span><span>User research</span><span>Customer interviews</span><span>Segmentation</span><span>UX and page design</span><span>Pricing pages</span><span>Checkout flows</span><span>Funnel analytics</span></div>
   </div>
 </section>
 
-<section class="wrap section">
-  <div class="split">
-    <div class="stack" style="gap: 18px">
-      <p class="dash" aria-hidden="true">- - - - - - - - -</p>
-      <h2 class="h2">What one fixed leak can be worth</h2>
-      <p class="p muted">Small changes in conversion add up fast when the list and the launch stay the same.</p>
-    </div>
-    <div class="worth">
-      <p class="label">Illustrative example</p>
-      <p class="p">A list of 4,000 people. A $997 program.</p>
-      <div class="nums"><span class="from">1%</span><span aria-hidden="true" style="font-size: 26px">→</span><span class="to">1.5%</span></div>
-      <p class="p">launch conversion means <b>+20 new students</b>, about <b>+$20,000 per launch</b>.</p>
-      <p class="tag">Same list. Same launch. More people helped.</p>
-    </div>
+<section id="approach" class="wrap section stack" style="gap: 22px">
+  <p class="dash">- - - - - - - - -</p>
+  <p class="eyebrow">03 · My approach</p>
+  <div class="two bottom" style="gap: 18px 64px">
+    <h2 class="h2 l">Build. Measure. Learn. Repeat.</h2>
+    <p class="p r">I don't hand you a list of ideas and leave. We go around the same loop, launch after launch, so your funnel keeps getting better.</p>
   </div>
+  <div class="steps">
+    <div class="step"><p class="num">1</p><div class="body"><p class="eyebrow">Measure</p><p class="p"><b>I start with the funnel you have.</b></p><p class="small">No new funnel from scratch. I investigate yours from a buyer's point of view, and your numbers show where people drop off.</p></div></div>
+    <div class="step"><p class="num">2</p><div class="body"><p class="eyebrow">Learn</p><p class="p"><b>I find the why.</b></p><p class="small">Feedback from your clients, and from people who almost bought, shows why they drop off. From that I build hypotheses with a strong why. No guessing, no blind copying what worked for someone else.</p></div></div>
+    <div class="step"><p class="num">3</p><div class="body"><p class="eyebrow">Build</p><p class="p"><b>I test.</b></p><p class="small">We build the change and test it. We keep what works and drop what doesn't. Then we measure again.</p></div></div>
+    <p class="loop" style="padding-left: 50px">↻ And around again, every launch.</p>
+  </div>
+  <div class="loopbar" style="display: none; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; border-top: 1px solid #1A1A1A; padding-top: 24px">
+    <p class="loop" style="font-size: 22px">↻ And around again, every launch.</p>
+    <div class="feels" style="padding: 20px 28px"><p class="eyebrow" style="letter-spacing: 0.1em">What it feels like</p><p class="q">A second look, zero judgment, and a clear next step.</p></div>
+  </div>
+  <div class="feels mobile-feels"><p class="eyebrow" style="letter-spacing: 0.1em">What it feels like</p><p class="q">A second look, zero judgment, and a clear next step.</p></div>
 </section>
 
-<section id="check" class="wrap section">
-  <div class="split top">
-    <div class="wide stack" style="gap: 20px">
+<section id="check" class="wrap">
+  <div class="checkbox">
+    <div class="stack" style="gap: 14px">
       <p class="eyebrow">Where we start</p>
-      <h2 class="h2">The Funnel Clarity Check</h2>
-      <p class="p">A 5–10 day diagnosis of your funnel, from the first click to the payment page.</p>
-      <div class="checks">
-        <div class="check"><svg class="tick" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#24564F" stroke-width="1.8"><path d="M2 9.5l4.5 4.5L16 4"/></svg><p class="p">I walk your funnel the way a buyer does: quiz, emails, webinar, sales page, checkout.</p></div>
-        <div class="check"><svg class="tick" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#24564F" stroke-width="1.8"><path d="M2 9.5l4.5 4.5L16 4"/></svg><p class="p">I read your numbers: list growth, conversion, refunds, repeat buyers.</p></div>
-        <div class="check"><svg class="tick" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#24564F" stroke-width="1.8"><path d="M2 9.5l4.5 4.5L16 4"/></svg><p class="p">I interview 10 buyers and 10 people who didn't buy.</p></div>
-        <div class="check"><svg class="tick" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#24564F" stroke-width="1.8"><path d="M2 9.5l4.5 4.5L16 4"/></svg><p class="p">I check every page for broken links, mismatched prices and dates.</p></div>
-      </div>
-      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #444444"><b>Next, if it makes sense:</b> a steady, always-on funnel, so income doesn't depend on one more launch. 6–10 weeks, paid in 2–3 parts.</p>
+      <h2 class="h2" style="font-size: clamp(26px, 3vw, 36px)">The Funnel Clarity Check</h2>
+      <p class="p">A 5–10 day diagnosis that covers the first two steps of the loop: Measure and Learn. You get your 2–3 biggest leaks, what each is worth, and what to fix first.</p>
+      <p class="small muted">$1,500–3,000. If you hire me within 30 days to fix what we find, the full fee comes off that project.</p>
     </div>
-    <div class="pricebox">
-      <p class="p"><b>You get</b> your 2–3 biggest leaks, each with an estimated dollar value, and what to fix first.</p>
-      <p class="price">$1,500–3,000</p>
-      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #595959">If you hire me within 30 days to fix what we find, the full fee comes off that project.</p>
-      <a class="btn" aria-disabled="true">Book a Funnel Clarity Check</a>
-    </div>
+    <a class="btn" aria-disabled="true">Book a Funnel Clarity Check</a>
   </div>
 </section>
-
-<section id="about" class="band">
-  <div class="wrap">
-    <div class="split top">
-      <div class="stack" style="gap: 20px">
-        <div class="about-row">
-          <img src="assets/virgil.jpg" alt="Virgil Bukevičius" width="112" height="112">
-          <h2 class="h2" style="font-size: clamp(24px, 3vw, 32px)">I'm Virgil. I've spent years making funnels convert.</h2>
-        </div>
-        <p class="p">I led conversion and A/B testing work at NordVPN and Showmax: user research, experiments, pricing pages and checkout flows, with designers, developers and analysts.</p>
-      </div>
-      <div class="stack" style="gap: 20px">
-        <p class="eyebrow">Why coaches?</p>
-        <p class="p">A nervous system course showed me how much of my life I'd spent in fear and coping. It helped me more than I expected. The people who teach this work are often one person running a whole business. I want to help the helpers reach more people, without burning out to do it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="bottom">
